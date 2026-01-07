@@ -1,0 +1,174 @@
+:root {
+    --bg-color: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --calc-bg: rgba(255, 255, 255, 0.1);
+    --display-color: #ffffff;
+    --btn-bg: rgba(255, 255, 255, 0.05);
+    --btn-hover: rgba(255, 255, 255, 0.15);
+    --btn-text: #ffffff;
+    --operator-color: #ff9f43;
+    --equals-bg: #00d2d3;
+    --delete-color: #ff6b6b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-color);
+}
+
+.calculator-container {
+    padding: 2px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.calculator {
+    background: var(--calc-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 18px;
+    padding: 20px;
+    width: 350px;
+}
+
+.display {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 20px;
+    word-break: break-all;
+    word-wrap: break-word;
+    color: var(--display-color);
+    margin-bottom: 10px;
+}
+
+.previous-operand {
+    font-size: 1.2rem;
+    opacity: 0.7;
+    margin-bottom: 5px;
+    min-height: 24px;
+}
+
+.current-operand {
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.btn {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    border: none;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.span-2 {
+    grid-column: span 2;
+    width: 100%;
+    border-radius: 30px;
+}
+
+.operator {
+    color: var(--operator-color);
+    font-weight: 600;
+}
+
+#equals {
+    background: var(--equals-bg);
+    color: #fff;
+    border-radius: 30px;
+    width: 100%;
+    grid-column: span 2;
+    /* Adjusted to match common layouts or keep separate? 
+                           Wait, user requested 'Layout' - standard is fine. 
+                           In index.html I put equals at the end. 
+                           Based on index.html: 
+                           ... span-2 0, . , = 
+                           Wait, in index.html: 
+                           0 is span-2. . is normal. = is span-1? No, logic check.
+                           Let's check index.html again.
+                           <button class="btn equals" id="equals">=</button> 
+                           It is the last button. 
+                           Row 1: AC(2), DEL, /
+                           Row 2: 7, 8, 9, *
+                           Row 3: 4, 5, 6, -
+                           Row 4: 1, 2, 3, +
+                           Row 5: 0(2), ., =
+                           Total 5 rows. 4 cols.
+                           Row 1: AC (span 2), DEL (1), / (1) -> 4 cols. OK.
+                           Row 5: 0 (span 2), . (1), = (1) -> 4 cols. OK.
+                           So equals is not span-2 here. It is span-1.
+                           Adjusting CSS. */
+}
+
+#equals {
+    /* Reset span override if needed, but it's just a class. */
+    grid-column: span 1;
+    /* Explicitly 1 if needed, but default is 1. */
+    background: var(--equals-bg);
+    /* Make it distinct */
+}
+
+#clear {
+    color: var(--delete-color);
+    font-weight: 600;
+}
+
+#delete {
+    color: var(--delete-color);
+    font-weight: 600;
+}
+
+/* Tablet/Mobile Adjustments */
+@media (max-width: 400px) {
+    .calculator {
+        width: 100%;
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .btn {
+        height: 55px;
+        width: 55px;
+    }
+
+    .span-2 {
+        width: 100%;
+    }
+}
